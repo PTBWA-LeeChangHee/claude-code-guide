@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🤖 Claude Code 완전 초보 가이드</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 40px;
+  }
+  h1 { font-size: 2em; color: #f0883e; margin-bottom: 8px; }
+  h2 { font-size: 1.4em; color: #79c0ff; margin: 32px 0 12px; border-bottom: 1px solid #30363d; padding-bottom: 8px; }
+  h3 { font-size: 1.1em; color: #a5d6ff; margin: 20px 0 8px; }
+  p { margin: 10px 0; color: #c9d1d9; }
+  code {
+    background: #21262d;
+    color: #e06c75;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.9em;
+  }
+  pre {
+    background: #21262d;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 16px;
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+  pre code {
+    background: none;
+    color: #abb2bf;
+    padding: 0;
+    font-size: 0.88em;
+  }
+  blockquote {
+    border-left: 4px solid #f0883e;
+    padding: 10px 16px;
+    margin: 12px 0;
+    background: #1c2128;
+    border-radius: 0 8px 8px 0;
+    color: #8b949e;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.9em;
+  }
+  th {
+    background: #21262d;
+    color: #79c0ff;
+    padding: 10px 14px;
+    text-align: left;
+    border: 1px solid #30363d;
+  }
+  td {
+    padding: 8px 14px;
+    border: 1px solid #30363d;
+    color: #c9d1d9;
+  }
+  tr:nth-child(even) td { background: #1c2128; }
+  ul, ol {
+    margin: 10px 0 10px 24px;
+    color: #c9d1d9;
+  }
+  li { margin: 4px 0; }
+  a { color: #58a6ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  hr { border: none; border-top: 1px solid #30363d; margin: 28px 0; }
+  strong { color: #e6edf3; }
+  .badge {
+    display: inline-block;
+    background: #1f6feb;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75em;
+    margin-left: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🤖 Claude Code 완전 초보 가이드</h1>
+<blockquote>
+<p><strong>Claude Code</strong>는 Anthropic이 만든 AI 코딩 어시스턴트입니다.<br />
+터미널(명령줄)에서 Claude AI와 대화하며 코드를 작성·수정·분석할 수 있어요.</p>
+</blockquote>
+<hr />
+<h2>📦 1. 설치하기</h2>
+<h3>사전 준비</h3>
+<ul>
+<li>Node.js 18 이상 설치 필요 → <a href="https://nodejs.org">nodejs.org</a></li>
+<li>터미널(Terminal / PowerShell / WSL) 사용 가능해야 함</li>
+</ul>
+<h3>설치 명령어</h3>
+<div class="codehilite"><pre><span></span><code>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>@anthropic-ai/claude-code
+</code></pre></div>
+
+<h3>인증 (로그인)</h3>
+<div class="codehilite"><pre><span></span><code>claude
+</code></pre></div>
+
+<p>처음 실행하면 <strong>Anthropic 계정 로그인</strong> 화면이 뜹니다.<br />
+브라우저에서 로그인 후 OAuth 토큰이 자동 저장돼요.</p>
+<hr />
+<h2>🚀 2. 기본 사용법</h2>
+<h3>그냥 대화하기</h3>
+<div class="codehilite"><pre><span></span><code>claude
+</code></pre></div>
+
+<p>프롬프트(<code>&gt;</code>)가 뜨면 자연어로 말하면 됩니다.</p>
+<div class="codehilite"><pre><span></span><code>&gt; 파이썬으로 hello world 출력하는 코드 만들어줘
+&gt; 이 폴더에 있는 파일들 설명해줘
+&gt; main.py 에서 버그 찾아줘
+</code></pre></div>
+
+<h3>한 줄 명령으로 바로 실행</h3>
+<div class="codehilite"><pre><span></span><code>claude<span class="w"> </span><span class="s2">&quot;index.html 파일 만들어줘&quot;</span>
+claude<span class="w"> </span><span class="s2">&quot;package.json 의존성 설명해줘&quot;</span>
+</code></pre></div>
+
+<h3>파이프로 파일 내용 전달</h3>
+<div class="codehilite"><pre><span></span><code>cat<span class="w"> </span>main.py<span class="w"> </span><span class="p">|</span><span class="w"> </span>claude<span class="w"> </span><span class="s2">&quot;이 코드 리뷰해줘&quot;</span>
+</code></pre></div>
+
+<hr />
+<h2>💡 3. 핵심 기능</h2>
+<h3>✅ 파일 읽기 / 쓰기 / 수정</h3>
+<p>Claude Code는 현재 폴더의 파일을 <strong>직접 읽고 수정</strong>할 수 있어요.</p>
+<div class="codehilite"><pre><span></span><code>&gt; app.py 파일 열어서 함수 목록 알려줘
+&gt; README.md 파일 새로 작성해줘
+&gt; style.css 에서 버튼 색깔을 파란색으로 바꿔줘
+</code></pre></div>
+
+<h3>✅ 터미널 명령 실행</h3>
+<p>Claude가 필요한 명령어를 직접 실행할 수 있습니다.</p>
+<div class="codehilite"><pre><span></span><code>&gt; npm install 실행해줘
+&gt; git status 확인해줘
+&gt; 테스트 돌려줘
+</code></pre></div>
+
+<blockquote>
+<p>⚠️ 실행 전에 항상 <strong>"이 명령어를 실행할까요?"</strong> 라고 확인을 구합니다.<br />
+<code>y</code> 또는 <code>n</code>으로 승인/거부할 수 있어요.</p>
+</blockquote>
+<h3>✅ 프로젝트 전체 이해</h3>
+<p>폴더 전체를 분석해서 구조를 파악합니다.</p>
+<div class="codehilite"><pre><span></span><code>&gt; 이 프로젝트 구조 설명해줘
+&gt; 이 코드베이스에서 인증 로직이 어디 있어?
+&gt; 버그가 어디서 발생하는지 찾아줘
+</code></pre></div>
+
+<hr />
+<h2>⌨️ 4. 유용한 단축키</h2>
+<table>
+<thead>
+<tr>
+<th>단축키</th>
+<th>기능</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl + C</code></td>
+<td>현재 작업 중단</td>
+</tr>
+<tr>
+<td><code>/help</code></td>
+<td>도움말 보기</td>
+</tr>
+<tr>
+<td><code>/clear</code></td>
+<td>대화 기록 초기화</td>
+</tr>
+<tr>
+<td><code>/exit</code></td>
+<td>종료</td>
+</tr>
+<tr>
+<td><code>↑ ↓</code></td>
+<td>이전 명령어 탐색</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🛠️ 5. 슬래시 명령어</h2>
+<p>Claude Code 전용 명령어들이에요.</p>
+<table>
+<thead>
+<tr>
+<th>명령어</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/help</code></td>
+<td>도움말</td>
+</tr>
+<tr>
+<td><code>/clear</code></td>
+<td>대화 기록 초기화 (토큰 절약)</td>
+</tr>
+<tr>
+<td><code>/compact</code></td>
+<td>대화 압축 요약</td>
+</tr>
+<tr>
+<td><code>/cost</code></td>
+<td>현재 세션 비용 확인</td>
+</tr>
+<tr>
+<td><code>/model</code></td>
+<td>사용 중인 모델 확인/변경</td>
+</tr>
+<tr>
+<td><code>/status</code></td>
+<td>현재 상태 확인</td>
+</tr>
+<tr>
+<td><code>/vim</code></td>
+<td>vim 스타일 입력 모드 전환</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>📁 6. CLAUDE.md — 프로젝트 설명서</h2>
+<p>프로젝트 루트에 <code>CLAUDE.md</code> 파일을 만들면<br />
+Claude Code가 자동으로 읽어서 <strong>프로젝트 맥락을 기억</strong>합니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="gh"># 프로젝트 설명</span>
+
+<span class="gu">## 기술 스택</span>
+<span class="k">-</span><span class="w"> </span>Python 3.11, FastAPI, PostgreSQL
+<span class="k">-</span><span class="w"> </span>프론트엔드: React + TypeScript
+
+<span class="gu">## 주요 규칙</span>
+<span class="k">-</span><span class="w"> </span>모든 함수에 docstring 필수
+<span class="k">-</span><span class="w"> </span>변수명은 영어로 작성
+<span class="k">-</span><span class="w"> </span>커밋 메시지는 한국어로
+
+<span class="gu">## 자주 쓰는 명령어</span>
+<span class="k">-</span><span class="w"> </span>실행: <span class="sb">`python main.py`</span>
+<span class="k">-</span><span class="w"> </span>테스트: <span class="sb">`pytest tests/`</span>
+</code></pre></div>
+
+<hr />
+<h2>🎯 7. 실전 예시</h2>
+<h3>새 기능 추가</h3>
+<div class="codehilite"><pre><span></span><code>&gt; 사용자가 파일을 업로드하면 S3에 저장하는 기능 추가해줘
+&gt; FastAPI 엔드포인트로 만들어줘
+</code></pre></div>
+
+<h3>버그 수정</h3>
+<div class="codehilite"><pre><span></span><code>&gt; 앱 실행하면 TypeError: &#39;NoneType&#39; object is not subscriptable 에러 나는데 고쳐줘
+</code></pre></div>
+
+<h3>코드 리팩토링</h3>
+<div class="codehilite"><pre><span></span><code><span class="k">&gt; </span><span class="ge">user_handler.py 파일 중복 코드 정리해줘</span>
+<span class="k">&gt; </span><span class="ge">이 함수들 읽기 쉽게 리팩토링해줘</span>
+</code></pre></div>
+
+<h3>테스트 작성</h3>
+<div class="codehilite"><pre><span></span><code>&gt; auth.py 에 대한 단위 테스트 작성해줘
+&gt; pytest 사용해줘
+</code></pre></div>
+
+<h3>문서화</h3>
+<div class="codehilite"><pre><span></span><code>&gt; 이 API 엔드포인트들 README에 정리해줘
+&gt; 한국어로 작성해줘
+</code></pre></div>
+
+<hr />
+<h2>💰 8. 비용 &amp; 모델</h2>
+<h3>요금제</h3>
+<table>
+<thead>
+<tr>
+<th>플랜</th>
+<th>가격</th>
+<th>Claude Code 포함</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude.ai Pro</td>
+<td>$20/월</td>
+<td>✅ 포함</td>
+</tr>
+<tr>
+<td>API 직접 사용</td>
+<td>토큰당 과금</td>
+<td>✅ 사용 가능</td>
+</tr>
+</tbody>
+</table>
+<h3>모델 선택</h3>
+<div class="codehilite"><pre><span></span><code>claude<span class="w"> </span>--model<span class="w"> </span>claude-opus-4-5<span class="w">    </span><span class="c1"># 가장 강력 (비쌈)</span>
+claude<span class="w"> </span>--model<span class="w"> </span>claude-sonnet-4-5<span class="w">  </span><span class="c1"># 균형잡힌 선택 (기본)</span>
+claude<span class="w"> </span>--model<span class="w"> </span>claude-haiku-3-5<span class="w">   </span><span class="c1"># 빠르고 저렴</span>
+</code></pre></div>
+
+<hr />
+<h2>⚡ 9. 초보자 꿀팁</h2>
+<h3>💬 구체적으로 말할수록 좋다</h3>
+<div class="codehilite"><pre><span></span><code>❌ &quot;코드 고쳐줘&quot;
+✅ &quot;login() 함수에서 비밀번호가 틀렸을 때 에러 메시지가 안 뜨는 버그 고쳐줘&quot;
+</code></pre></div>
+
+<h3>📂 작업 폴더에서 실행</h3>
+<p>항상 프로젝트 폴더 안에서 <code>claude</code>를 실행하세요.<br />
+파일 접근 권한이 현재 폴더 기준입니다.</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/my-project
+claude
+</code></pre></div>
+
+<h3>💾 /clear로 토큰 절약</h3>
+<p>대화가 길어지면 <code>/clear</code>로 기록을 초기화하세요.<br />
+맥락이 너무 많으면 오히려 성능이 떨어질 수 있어요.</p>
+<h3>🔍 에러 메시지 그대로 붙여넣기</h3>
+<p>에러가 나면 <strong>전체 에러 메시지를 그대로 복붙</strong>하세요.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">&gt; </span><span class="ge">이 에러 해결해줘:</span>
+Traceback (most recent call last):
+  File &quot;app.py&quot;, line 42, in &lt;module&gt;
+    result = db.query(User).filter(User.id == user_id).first()
+AttributeError: &#39;NoneType&#39; object has no attribute &#39;query&#39;
+</code></pre></div>
+
+<h3>🤝 단계적으로 진행</h3>
+<p>큰 작업은 한 번에 요청하지 말고 단계적으로!</p>
+<div class="codehilite"><pre><span></span><code><span class="mf">1</span><span class="n">단계</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;데이터베이스 모델 만들어줘&quot;</span>
+<span class="mf">2</span><span class="n">단계</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;API 엔드포인트 추가해줘&quot;</span>
+<span class="mf">3</span><span class="n">단계</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;테스트 코드 작성해줘&quot;</span>
+</code></pre></div>
+
+<hr />
+<h2>🚨 10. 주의사항</h2>
+<ul>
+<li><strong>.env, 비밀키</strong> 등 민감한 파일은 Claude가 읽지 못하게 주의</li>
+<li>파일 <strong>삭제/덮어쓰기</strong> 시 항상 확인 메시지 꼼꼼히 읽기</li>
+<li>실행 전에 <strong>어떤 명령어를 실행하려는지</strong> 확인하는 습관 들이기</li>
+<li>중요한 코드는 작업 전 <strong>git commit</strong> 해두기</li>
+</ul>
+<hr />
+<h2>📚 더 배우기</h2>
+<ul>
+<li>공식 문서: <a href="https://docs.anthropic.com/claude-code">docs.anthropic.com/claude-code</a></li>
+<li>GitHub: <a href="https://github.com/anthropics/claude-code">github.com/anthropics/claude-code</a></li>
+</ul>
+<hr />
+<p><em>Made with ❤️ — Claude Code 초보자를 위한 가이드</em></p>
+</div>
+</body>
+</html>
